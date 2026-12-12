@@ -64,6 +64,13 @@ public class ChatService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Message exceeds maximum length of " + maxMessageLength);
         }
 
+        long sentLastHour = messages.countByConversation_UserAndRoleAndCreatedAtAfter(
+            user, "user", Instant.now().minus(Duration.ofHours(1))
+        );
+        if (sentLastHour >= messagesPerHour) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "You have reached the limit for messages per hour");
+        }
+
         messages.save(new Message(conversation, "user", text));
 
         if (conversation.getTitle().equals("New chat")) {
