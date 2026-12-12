@@ -50,4 +50,16 @@ public class ChatController {
         AppUser user = userService.getByUsername(principal.getName());
         return "redirect:/chat/" + chatService.create(user).getId();
     }
+
+    @PostMapping("/chat/{id}/rename")
+    public String rename(@PathVariable Long id, @RequestParam String title, Principal principal) {
+        chatService.rename(id, userService.getByUsername(principal.getName()), title);
+        return "redirect:/chat/" + id;
+    }
+
+    @PostMapping("/chat/{id}/delete")
+    public String delete(@PathVariable Long id, Principal principal) {
+        chatService.delete(id, userService.getByUsername(principal.getName()));
+        return "redirect:/chat/" + id;
+    }
 }

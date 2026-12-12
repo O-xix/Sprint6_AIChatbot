@@ -64,6 +64,11 @@ public class ChatService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Messages can be at most " + maxMessageLength + " characters.");
         }
 
+        long sentLastHour = messages.countByConversation_UserAndRoleAndCreatedAtAfter(user, "user", Instant.now().minus(Duration.ofHours(1)));
+        if (sentLastHour >= messagesPerHour) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "You've reached the limit of " messagesPerHour + " messages per hour. Please wait a bit and try again.")
+        }
+
         messages.save(new Message(conversation, "user", text));
 
         // Name the chat after first message
@@ -91,4 +96,20 @@ public class ChatService {
         conversations.save(conversation);
         return reply;
     }
+
+    @Transactional
+    public void rename(Long id, AppUser user, String title) {
+        Conversation conversation = get(id, user);
+        title = title == null ? "" : title.trim();
+        if (!title.isEmpty()) {
+            conversation.setTitle(title.length() > 100 ? title.substring(0, 100) : title);
+            conversations.save(conversation);
+        }
+    }
+
+    @Transactional public void delete(Long id, AppUser user) {
+        conversations.delete(get(id, user));
+    }
 }
+
+
