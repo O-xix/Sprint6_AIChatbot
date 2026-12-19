@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Account · AI Chatbot</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page">
+        <p><a th:href="@{/chat}">← Back to chat</a></p>
+        <h1>Your account</h1>
+        <p>Email: <strong sec:authentication="name"></strong></p>
+ 
+        <h2>Delete account</h2>
+        <p>This permanently deletes your account and all of your chats.</p>
+        <form th:action="@{/account/delete}" method="post"
+              onsubmit="return confirm('Delete your account and all your chats? This can\'t be undone.')">
+            <button class="btn-danger">Delete my account</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin · AI Chatbot</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page">
+        <p><a th:href="@{/chat}">← Back to chat</a></p>
+        <h1>Users</h1>
+        <table>
+            <tr><th>Email</th><th>Role</th><th>Joined</th><th></th></tr>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.role}"></td>
+                <td th:text="${#temporals.format(u.createdAt, 'yyyy-MM-dd')}"></td>
+                <td>
+                    <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post"
+                          onsubmit="return confirm('Delete this user and all their chats?')">
+                        <button class="btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </main>
+</body>
+</html>
