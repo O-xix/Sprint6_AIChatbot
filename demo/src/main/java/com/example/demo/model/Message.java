@@ -8,31 +8,30 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name="messages")
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "messages")
 public class Message {
-    
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    @ManyToOne(optional=false)
-    private Conversation conversation;
-    
-    @Column(nullable=false)
-    private String role;
-    
-    @Column(nullable=false, columnDefinition = "TEXT")
+
+    @Column(nullable = false)
     private String content;
-    
-    @Column(nullable=false)
-    private Instant createdAt = Instant.now();
-    
+
+    @Column(nullable = false)
+    private Conversation conversation;
+
+    @Column(nullable = false)
+    private String role;
+
     public Message(Conversation conversation, String role, String content) {
+        this.content = content;
         this.conversation = conversation;
         this.role = role;
-        this.content = content;
     }
+
+    // Getters and Setters
 }
+
