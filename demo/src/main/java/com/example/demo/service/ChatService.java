@@ -66,7 +66,7 @@ public class ChatService {
 
         long sentLastHour = messages.countByConversation_UserAndRoleAndCreatedAtAfter(user, "user", Instant.now().minus(Duration.ofHours(1)));
         if (sentLastHour >= messagesPerHour) {
-            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "You've reached the limit of " messagesPerHour + " messages per hour. Please wait a bit and try again.")
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "You've reached the limit of " + messagesPerHour + " messages per hour. Please wait a bit and try again.");
         }
 
         messages.save(new Message(conversation, "user", text));

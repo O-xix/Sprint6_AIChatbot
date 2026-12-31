@@ -3,8 +3,8 @@ package com.example.demo.controller;
 import java.security.Principal;
 
 import org.springframework.data.domain.Sort;
-import org.springframework.bind.annotation.PostMapping;
-import org.springframework.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -39,7 +39,7 @@ public class AdminController {
     public String deleteUser(@PathVariable Long id, Principal principal) {
         AppUser target = users.findById(id).orElseThrow();
 
-        if (!target.getEmail().equals(principal.getName())) {
+        if (!target.getUsername().equals(principal.getName())) {
             userService.deleteAccount(target);
         }
         return "redirect:/admin";

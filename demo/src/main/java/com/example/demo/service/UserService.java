@@ -25,10 +25,10 @@ public class UserService {
 
     // Throws IllegalArgumentException with a message the user can read if something is wrong
     public AppUser register(String username, String password) {
-        // username = username.trim().toLowerCase();
-        // if (!username.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
-        //     throw new IllegalArgumentException("Enter a valid username address.");
-        // }
+        username = username.trim().toLowerCase();
+        if (!username.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            throw new IllegalArgumentException("Enter a valid username address.");
+        }
         if (users.existsByUsername(username)) {
             throw new IllegalArgumentException("An account with that username already exists.");
         }

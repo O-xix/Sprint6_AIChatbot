@@ -1,14 +1,16 @@
 package com.example.demo.repo;
 
+import java.util.List;
 import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import com.example.demo.model.AppUser;
 import com.example.demo.model.Conversation;
 
 public interface ConversationRepo extends JpaRepository<Conversation, Long> {
-    Optional<Conversation> findByAppUser(AppUser appUser);
+    List<Conversation> findByUserOrderByUpdatedAtDesc(AppUser user);
 
-    Optional<Conversation> findByIdAndAppUser(Long id, AppUser appUser);
+    Optional<Conversation> findByIdAndUser(Long id, AppUser user);
 
-    void deleteByIdAndAppUser(Long id, AppUser appUser);
+    void deleteByUser(AppUser user);
 }

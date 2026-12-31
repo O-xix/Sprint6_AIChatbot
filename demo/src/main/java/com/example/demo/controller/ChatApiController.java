@@ -39,7 +39,7 @@ public class ChatApiController {
     }
 
     @ExceptionHandler(ResponseStatusException.class)
-    public ResponseEntity<Map<String, String>> handleError(ResponseStatusException) {
+    public ResponseEntity<Map<String, String>> handleError(ResponseStatusException e) {
         return ResponseEntity.status(e.getStatusCode()).body(Map.of("error", e.getReason()));
     }
 
