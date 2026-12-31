@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import comexample.demo.model.AppUser;
-import com.example.demo.repository.AppUserRepo;
+import com.example.demo.model.AppUser;
+import com.example.demo.repo.AppUserRepo;
 import com.example.demo.service.UserService;
 
 

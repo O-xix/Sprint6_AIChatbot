@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.example.demo.model.AppUser;
 import com.example.demo.model.Conversation;
 import com.example.demo.model.Message;
-import com.example.demo.repository.ConversationRepo;
+import com.example.demo.repo.ConversationRepo;
 import com.example.demo.service.ChatService;
 import com.example.demo.service.LlmService;
 import com.example.demo.service.UserService;

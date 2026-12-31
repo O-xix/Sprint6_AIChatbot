@@ -16,7 +16,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.example.demo.model.AppUser;
-import com.example.demo.repository.AppUserRepo;
+import com.example.demo.repo.AppUserRepo;
 import com.example.demo.service.UserService;
 
 
@@ -51,7 +51,8 @@ class AccountTests {
 
     }
 
-    @Testvoid loginWorksOnlyWithTheRightPassword() throws Exception {
+    @Test
+    void loginWorksOnlyWithTheRightPassword() throws Exception {
         userService.register("login", "secret123");
 
         mvc.perform(formLogin("/login").userParameter("username").user("login").password("secret123"))
